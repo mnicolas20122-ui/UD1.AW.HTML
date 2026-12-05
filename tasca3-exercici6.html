@@ -6,20 +6,31 @@
     <style>
         body {
             font-family: "Times New Roman", Times, serif;
-            margin: 10px;
+            margin: 12px;
+        }
+        h1 {
+            font-size: 48px;
+            margin: 0 0 14px 0;
+        }
+        ol {
+            font-size: 24px;
+            margin: 0 0 20px 0;
+            padding-left: 36px;
         }
         table {
             width: 100%;
             border: 1px solid #808080;
             border-spacing: 3px;
-            background-color: #ffffff;
-        }
-        caption {
-            margin-bottom: 2px;
+            font-size: 30px;
+            table-layout: fixed;
         }
         td {
             border: 1px solid #808080;
-            padding: 3px;
+            padding: 6px 8px;
+        }
+        caption {
+            font-size: 30px;
+            margin-bottom: 6px;
         }
     </style>
 </head>
@@ -28,52 +39,62 @@
     <h1>Menú</h1>
 
     <ol>
-        <li><a href="#taulaA">Taula A. Estructura</a></li>
-        <li><a href="#taulaB">Taula B. Resultat</a></li>
+        <li><a href="#taula-a">Taula A. Estructura</a></li>
+        <li><a href="#taula-b">Taula B. Resultat</a></li>
         <li><a href="#objecte">Objecte Insertat</a></li>
     </ol>
 
-    <table id="taulaA">
+    <table id="taula-a">
         <caption>Taula A. Estructura</caption>
+        <colgroup>
+            <col style="width: 16%;">
+            <col style="width: 16%;">
+            <col style="width: 17%;">
+            <col style="width: 17%;">
+            <col style="width: 17%;">
+            <col style="width: 17%;">
+        </colgroup>
         <tr>
-            <!-- Cel·la blava (esquerra dalt): ocupa 2 files -->
-            <td rowspan="2" style="background-color: #0000FF; width: 36%; height: 210px; vertical-align: top; text-align: center;">
+            <!-- AZUL: 3 filas -->
+            <td rowspan="3" colspan="2" style="background-color: #0000FF; height: 270px; text-align: center; vertical-align: top;">
                 Aquí va el formulari
             </td>
-            <!-- Cel·la vermella (dreta fila 1): ocupa 2 columnes -->
-            <td colspan="2" style="background-color: #FF0000; height: 48px; vertical-align: middle; text-align: left;">
+            <!-- ROJO -->
+            <td colspan="4" style="background-color: #FF0000; height: 68px; text-align: left; vertical-align: middle;">
                 Aquí provar alguns estils de lletres
             </td>
         </tr>
         <tr>
-            <!-- Cel·la grisa (dreta fila 2): ocupa 2 columnes -->
-            <td colspan="2" style="background-color: #808080; height: 48px; vertical-align: middle; text-align: right;">
+            <!-- GRIS: 1 fila -->
+            <td colspan="4" style="background-color: #808080; height: 68px; text-align: right; vertical-align: middle;">
                 Aquí provar tots els tipus d'enllaços
             </td>
         </tr>
         <tr>
-            <!-- Cel·la groga (esquerra baix): ocupa 2 files -->
-            <td rowspan="2" style="background-color: #FFFF00; height: 210px; vertical-align: top; text-align: center;">
-                Inserirem un altre taula
-            </td>
-            <!-- Cel·la rosa/fúcsia (centre fila 3) -->
-            <td style="background-color: #FF0055; width: 30%; height: 195px; vertical-align: top; text-align: left;">
+            <!-- MAGENTA (ROSA): una sola línea en la parte superior -->
+            <td rowspan="2" colspan="2" style="background-color: #FF0066; height: 220px; text-align: left; vertical-align: top; white-space: nowrap;">
                 Exemple de llistes ordenades
             </td>
-            <!-- Cel·la verda (dreta fila 3) -->
-            <td style="background-color: #00E639; width: 34%; height: 195px; vertical-align: bottom; text-align: left;">
+            <!-- VERDE: una sola línea en la parte inferior -->
+            <td rowspan="2" colspan="2" style="background-color: #00E640; height: 220px; text-align: left; vertical-align: bottom; white-space: nowrap;">
                 Exemple de llistes desordenades
             </td>
         </tr>
         <tr>
-            <!-- Cel·la lila/morada (dreta fila 4): ocupa 2 columnes -->
-            <td colspan="2" style="background-color: #5500FF; height: 95px; vertical-align: middle; text-align: center;">
+            <!-- AMARILLO: 2 filas -->
+            <td rowspan="2" colspan="2" style="background-color: #FFFF00; height: 250px; text-align: center; vertical-align: top;">
+                Inserirem un altre taula
+            </td>
+        </tr>
+        <tr>
+            <!-- LILA AZUL: más grueso que los otros -->
+            <td colspan="4" style="background-color: #4D00FF; height: 140px; text-align: center; vertical-align: middle;">
                 Inserirem una imatge
             </td>
         </tr>
         <tr>
-            <!-- Cel·la blau grisós (fila 5 inferior): ocupa les 3 columnes -->
-            <td colspan="3" style="background-color: #B4C2CD; height: 22px; vertical-align: middle; text-align: center;">
+            <!-- Barra inferior -->
+            <td colspan="6" style="background-color: #A2B5CD; height: 48px; text-align: center; vertical-align: middle;">
                 Aquí hi anirà el codi font
             </td>
         </tr>
