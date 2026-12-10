@@ -1,271 +1,143 @@
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="es_ES">
 <head>
-    <meta charset="UTF-8">
-    <title>Control A. Web 2010-2011 Taules</title>
-    <style>
-        body {
-            font-family: "Times New Roman", Times, serif;
-            margin: 10px 14px;
-            background-color: #FFFFFF;
-            color: #000000;
-        }
-        table.taula-principal {
-            width: 100%;
-            border: 1px solid #808080;
-            border-spacing: 3px;
-            border-collapse: separate;
-        }
-        table.taula-principal > caption {
-            font-size: 19px;
-            margin-bottom: 4px;
-            color: #000000;
-        }
-        table.taula-principal > tbody > tr > td {
-            border: 1px solid #808080;
-            padding: 4px 6px;
-        }
-        .titol-celda {
-            font-size: 24px;
-            font-weight: bold;
-            margin: 0 0 8px 0;
-        }
-        /* Taula interior groga ("Taula Prova") */
-        table.taula-prova {
-            margin: 6px auto 0 auto;
-            border-collapse: collapse;
-            border: 2px solid #7A6E00;
-            font-size: 20px;
-            text-align: center;
-        }
-        table.taula-prova td {
-            border: 2px solid #7A6E00;
-            padding: 4px 10px;
-            vertical-align: middle;
-        }
-        /* Caixa d'imatge de mostra a la cel·la lila */
-        .imatge-mostra {
-            display: inline-block;
-            width: 250px;
-            height: 120px;
-            background-color: #16161A;
-            border: 1px solid #2C2C34;
-            padding: 6px;
-            text-align: left;
-            overflow: hidden;
-            box-sizing: border-box;
-        }
-        .imatge-mostra-barra {
-            height: 8px;
-            background: linear-gradient(90deg, #E11D48, #F59E0B, #3B82F6);
-            margin-bottom: 6px;
-            border-radius: 2px;
-        }
-        .imatge-mostra-graella {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 3px;
-            height: 92px;
-        }
-        .imatge-mostra-bloc {
-            background-color: #24242C;
-            border-top: 2px solid #6366F1;
-        }
-        .imatge-mostra-bloc:nth-child(3n) {
-            border-top-color: #EC4899;
-        }
-        .imatge-mostra-bloc:nth-child(4n) {
-            border-top-color: #10B981;
-        }
-        .codi-font {
-            font-family: "Courier New", Courier, monospace;
-            font-size: 16px;
-            margin-top: 8px;
-            white-space: nowrap;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Exercici 6</title>
 </head>
-<body>
+<body id="top">
 
-    <table class="taula-principal" id="taula-b">
-        <caption>Taula B. Resultat</caption>
-        <colgroup>
-            <col style="width: 24%;">
-            <col style="width: 39%;">
-            <col style="width: 37%;">
-        </colgroup>
-        <tbody>
-            <!-- Fila 1: Formulari (blau, rowspan 2) + Estils de lletres (vermell) -->
-            <tr>
-                <td rowspan="2" style="background-color: #0000FF; height: 230px; text-align: center; vertical-align: top;">
-                    <div class="titol-celda">Formulari</div>
-                    <form name="f1" action="#" method="post" onsubmit="return comprovar();">
-                        <div style="margin-bottom: 5px; font-size: 19px;">
-                            <label for="nom">Nom:</label>
-                            <input type="text" id="nom" name="nom" style="width: 115px; height: 22px; background-color: #FFFFFF; border: 1px solid #666666;">
-                        </div>
-                        <div style="margin-bottom: 5px; font-size: 19px;">
-                            <label for="p">P:</label>
-                            <input type="text" id="p" name="p" style="width: 115px; height: 22px; background-color: #FFFFFF; border: 1px solid #666666;">
-                        </div>
-                        <div style="margin-bottom: 6px; padding-left: 36px;">
-                            <textarea name="comentari" style="width: 108px; height: 48px; background-color: #FFFFFF; border: 1px solid #666666; resize: none;"></textarea>
-                        </div>
-                        <div style="margin-bottom: 5px; font-size: 19px;">
-                            <label for="sqr">SQR:</label>
-                            <input type="text" id="sqr" name="sqr" style="width: 105px; height: 22px; background-color: #FFFFFF; border: 1px solid #666666;">
-                        </div>
-                        <div style="margin-bottom: 5px; font-size: 19px;">
-                            Professió:
-                            <input type="checkbox" id="estudiant" name="professio" value="estudiant" checked>
-                            <label for="estudiant">Estudiant</label>
-                            <input type="checkbox" id="treball" name="professio" value="treball">
-                            <label for="treball">Treball</label>
-                        </div>
-                        <div style="margin-bottom: 6px; font-size: 19px;">
-                            Estat Civil:
-                            <input type="radio" id="estat_si" name="estat_civil" value="si">
-                            <label for="estat_si">Sí</label>
-                            <input type="radio" id="estat_no" name="estat_civil" value="no" checked>
-                            <label for="estat_no">No</label>
-                        </div>
-                        <div style="margin-bottom: 8px; font-size: 19px;">
-                            <label for="edat">Edat:</label>
-                            <select id="edat" name="edat" style="font-family: 'Times New Roman', Times, serif; font-size: 18px; background-color: #E6E6E6;">
-                                <option value="16-20" selected>Entre 16 i 20</option>
-                                <option value="21-30">Entre 21 i 30</option>
-                                <option value="31+">Més de 30</option>
-                            </select>
-                        </div>
-                        <div>
-                            <button type="submit" style="font-family: 'Times New Roman', Times, serif; font-size: 18px; padding: 2px 8px; background-color: #D9D9D9; border: 1px solid #555555;">Enviar</button>
-                            <button type="reset" style="font-family: 'Times New Roman', Times, serif; font-size: 18px; padding: 2px 8px; background-color: #D9D9D9; border: 1px solid #555555;">Borrar</button>
-                        </div>
-                    </form>
-                </td>
-                <td colspan="2" style="background-color: #FF0000; height: 150px; text-align: left; vertical-align: top;">
-                    <div class="titol-celda" style="font-size: 35px;">Aquí provar tots els estils de lletres</div>
-                    <div style="font-size: 35px; line-height: 1.35;">
-                        <strong>Negreta</strong>
-                        <em>Itàlica</em>
-                        <ins>marcada</ins>
-                        <dfn>Destacada</dfn>
-                        <q>Entre comes</q>
-                        <small>Lletra petita</small>
-                        <mark style="background-color: transparent; font-weight: bold;">Remarcada</mark>
-                        log<sub>e</sub> = 1; m<sup>2</sup>
-                    </div>
-                </td>
-            </tr>
+<h1>Menú</h1>
+<ol>
+<li><a href="tasca3-exercici6.html">Taula A.</a></li>
+<li><a href="#taula-b">Taula B.</a></li>
+<li><a href="#objecte-insertat">Objecte Insertat</a></li>
+</ol>
 
-            <!-- Fila 2: Tipus d'enllaços (gris) -->
-            <tr>
-                <td colspan="2" style="background-color: #808080; height: 115px; text-align: right; vertical-align: top;">
-                    <div class="titol-celda" style="margin-bottom: 70px; font-size: 35px;">Aquí provar tots els tipus d'enllaços</div>
-                    <div style="font-size: 35px;">
-                        <a href="#top" style="color: #3B1D8E;">Tornar al menu</a> |
-                        <a href="tasca3-exercici6.html" style="color: #3B1D8E;">Tornar a la Taula A. Estructura</a> |
-                        <a href="https://www.google.com" target="_blank" style="color: #3B1D8E;">Google</a> |
-                        <a href="https://calendar.google.com" target="_blank" style="color: #3B1D8E;">Calendari</a>
-                    </div>
-                </td>
-            </tr>
+<table id="taula-b" border="1">
+<tr>
+<td rowspan="3" style="background-color:rgb(0, 0, 255)">
+<h2>Formulari</h2>
+<form name="f1" action="#" method="post" onsubmit="return comprovar();">
+<p><label for="nom">Nom:</label> <input type="text" id="nom" name="nom"></p>
+<p><label for="p">P:</label> <input type="text" id="p" name="p"></p>
+<p><textarea name="comentari"></textarea></p>
+<p><label for="sqr">SQR:</label> <input type="text" id="sqr" name="sqr"></p>
+<p>Professió:
+<input type="checkbox" id="estudiant" name="professio" value="estudiant" checked> <label for="estudiant">Estudiant</label>
+<input type="checkbox" id="treball" name="professio" value="treball"> <label for="treball">Treball</label>
+</p>
+<p>Estat Civil:
+<input type="radio" id="estat_si" name="estat_civil" value="si"> <label for="estat_si">Sí</label>
+<input type="radio" id="estat_no" name="estat_civil" value="no" checked> <label for="estat_no">No</label>
+</p>
+<p><label for="edat">Edat:</label>
+<select id="edat" name="edat">
+<option value="16-20" selected>Entre 16 i 20</option>
+<option value="21-30">Entre 21 i 30</option>
+<option value="31+">Més de 30</option>
+</select>
+</p>
+<p>
+<button type="submit">Enviar</button>
+<button type="reset">Borrar</button>
+</p>
+</form>
+</td>
+<td colspan="2" style="background-color:rgb(255, 0, 0)">
+<h2>Aquí provar tots els estils de lletres</h2>
+<p>
+<strong>Negreta</strong>
+<em>Itàlica</em>
+<ins>marcada</ins>
+<dfn>Destacada</dfn>
+<q>Entre comes</q>
+<small>Lletra petita</small>
+<mark>Remarcada</mark>
+log<sub>e</sub> = 1; m<sup>2</sup>
+</p>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="background-color:rgb(99, 99, 102)">
+<h2>Aquí provar tots els tipus d'enllaços</h2>
+<p>
+<a href="#top">Tornar al menu</a> |
+<a href="tasca3-exercici6.html">Tornar a la Taula A. Estructura</a> |
+<a href="https://www.google.com" target="_blank">Google</a> |
+<a href="https://calendar.google.com" target="_blank">Calendari</a>
+</p>
+</td>
+</tr>
+<tr>
+<td rowspan="2" style="background-color:rgb(255, 0, 234)">
+<h2>Exemple de llistes ordenades</h2>
+<ol>
+<li>Aplicacions Web</li>
+<li>Sistemes operatius en xarxa</li>
+<li>Seguretat</li>
+<li>Bases de dades</li>
+</ol>
+</td>
+<td rowspan="2" style="background-color:rgb(0, 255, 26)">
+<h2>Exemple de llistes desordenades</h2>
+<ul>
+<li>Aplicacions Web</li>
+<li>Sistemes operatius en xarxa</li>
+<li>Seguretat</li>
+<li>Bases de dades</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td rowspan="2" style="background-color:rgb(242, 255, 0)">
+<h2>Inserirem un altre taula</h2>
+<p>Taula Prova</p>
+<table border="1">
+<tr>
+<td rowspan="2">A</td>
+<td>B</td>
+<td>C</td>
+<td rowspan="2">D</td>
+</tr>
+<tr>
+<td colspan="2" rowspan="2">G</td>
+</tr>
+<tr>
+<td>E</td>
+<td>F</td>
+</tr>
+<tr>
+<td>H</td>
+<td>I</td>
+<td></td>
+<td>J</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td id="objecte-insertat" colspan="2" style="background-color:rgb(85, 0, 255)">
+<h2>Imatge</h2>
+<p>Imatge inserida</p>
+</td>
+</tr>
+<tr>
+<td colspan="3" style="background-color:rgb(56, 56, 58)">
+<h2>Aquí hi anirà el codi font</h2>
+<pre><code>function comprovar(){ if (document.f1.nom.value==""){alert("Això no potser!"); return 0;} }</code></pre>
+</td>
+</tr>
+</table>
 
-            <!-- Fila 3: Inserirem un altre taula (groc, rowspan 2) + Llistes ordenades (rosa) + Llistes desordenades (verd) -->
-            <tr>
-                <td rowspan="2" style="background-color: #FFFF00; height: 225px; text-align: center; vertical-align: top;">
-                    <div class="titol-celda" style="margin-bottom: 12px;">Inserirem un altre taula</div>
-                    <div style="font-size: 21px; line-height: 1.15;">
-                        Taula<br>
-                        Prova
-                    </div>
-                    <table class="taula-prova">
-                        <tr>
-                            <td rowspan="2">A</td>
-                            <td>B</td>
-                            <td>C</td>
-                            <td rowspan="2">D</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2" rowspan="2">G</td>
-                        </tr>
-                        <tr>
-                            <td>E</td>
-                            <td>F</td>
-                        </tr>
-                        <tr>
-                            <td>H</td>
-                            <td>I</td>
-                            <td></td>
-                            <td>J</td>
-                        </tr>
-                    </table>
-                </td>
-                <td style="background-color: #FF0066; height: 155px; text-align: left; vertical-align: top;">
-                    <div class="titol-celda">Exemple de llistes ordenades</div>
-                    <ol style="margin: 6px 0 0 24px; padding-left: 14px; font-size: 20px; line-height: 1.25;">
-                        <li>Aplicacions Web</li>
-                        <li>Sistemes operatius en xarxa</li>
-                        <li>Seguretat</li>
-                        <li>Bases de dades</li>
-                    </ol>
-                </td>
-                <td style="background-color: #00E640; height: 155px; text-align: left; vertical-align: top;">
-                    <div class="titol-celda" style="margin-top: 44px;">Exemple de llistes desordenades</div>
-                    <ul style="margin: 6px 0 0 18px; padding-left: 16px; font-size: 20px; line-height: 1.25;">
-                        <li>Aplicacions Web</li>
-                        <li>Sistemes operatius en xarxa</li>
-                        <li>Seguretat</li>
-                        <li>Bases de dades</li>
-                    </ul>
-                </td>
-            </tr>
-
-            <!-- Fila 4: Imatge (lila) -->
-            <tr>
-                <td colspan="2" style="background-color: #4D00FF; height: 145px; text-align: center; vertical-align: top;">
-                    <div class="titol-celda" style="margin-bottom: 4px;">Imatge</div>
-                    <div class="imatge-mostra" title="Imatge inserida">
-                        <div class="imatge-mostra-barra"></div>
-                        <div class="imatge-mostra-graella">
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                            <div class="imatge-mostra-bloc"></div>
-                        </div>
-                    </div>
-                </td>
-            </tr>
-
-            <!-- Fila 5: Codi font (gris blavós, colspan 3) -->
-            <tr>
-                <td colspan="3" style="background-color: #A2B5CD; height: 70px; text-align: center; vertical-align: top;">
-                    <div class="titol-celda" style="margin-bottom: 4px;">Aquí hi anirà el codi font</div>
-                    <div class="codi-font">
-                        function comprovar(){ if (document.f1.nom.value==""){alert("Això no potser!"); return 0;} }
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-
-    <script>
-        function comprovar() {
-            if (document.f1.nom.value === "") {
-                alert("Això no potser!");
-                return false;
-            }
-            return true;
-        }
-    </script>
+<script>
+function comprovar() {
+    if (document.f1.nom.value === "") {
+        alert("Això no potser!");
+        return false;
+    }
+    return true;
+}
+</script>
 
 </body>
 </html>
